@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Lost and Found</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <video class="bg-video" autoplay muted loop playsinline aria-hidden="true">
+    <source src="ha.mp4" type="video/mp4">
+  </video>
+  <header>
+    <a class="brand" href="index.html" aria-label="CampusFind home"><img class="brandmark" src="logo.svg" alt=""><div><h1>CampusFind</h1><small>LOST &amp; FOUND</small></div></a>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="headerMenu">
+      <span></span><span></span><span></span>
+    </button>
+    <div id="headerMenu" class="header-menu">
+      <nav>
+        <button data-view="browse" class="active">▦ &nbsp; Overview</button>
+        <button data-view="report">Report item</button>
+        <button data-view="claims">Claim desk <span id="pendingCount"></span></button>
+      </nav>
+      <div class="account"><img id="avatar" class="avatar" src="avatar.svg" alt="Profile avatar"><span id="accountName" hidden></span><button id="accountButton">Sign in</button><a id="signupLink" href="signup.html">Sign up</a></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="browse" class="view active">
+      <div class="hero"><div><small>CAMPUS COMMUNITY</small><h2>Lost something?<br>Let’s find it together.</h2><p>Reconnect with your belongings and help others do the same.</p><button class="primary" id="quickReport">＋ Report an item</button></div><img class="heroart" src="logo.svg" alt=""></div><div id="stats" class="stats"></div>
+      <div class="sectionhead"><h2>Explore reports</h2><span id="resultCount"></span></div><div class="filters">
+        <input id="search" type="search" placeholder="Search name, place, description" aria-label="Search">
+        <select id="fType" aria-label="Type">
+          <option value="">Lost and found</option><option value="lost">Lost</option><option value="found">Found</option>
+        </select>
+        <select id="fCategory" aria-label="Category"><option value="">All categories</option></select>
+        <select id="fStatus" aria-label="Status">
+          <option value="">Any status</option><option value="open">Open</option><option value="returned">Returned</option>
+        </select>
+      </div>
+      <div class="row tools"><button id="clearFilters">Reset filters</button><select id="sort" aria-label="Sort reports"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div><div id="items" class="grid"></div>
+    </section>
+
+    <section id="report" class="view">
+      <form id="reportForm" class="panel">
+        <h2>Report an item</h2>
+        <label>I have
+          <select name="type" id="type"><option value="lost">Lost something</option><option value="found">Found something</option></select>
+        </label>
+        <label>Item name <input name="name" required maxlength="60"></label>
+        <label>Category <select name="category" id="category" required></select></label>
+        <label>Place <input name="place" required maxlength="80" placeholder="e.g. Library, 2nd floor"></label>
+        <label>Date <input name="date" id="date" type="date" required></label>
+        <label>Description <textarea name="description" rows="3" required maxlength="300"></textarea></label>
+        <label id="secretRow" hidden>Hidden detail (never shown publicly, used to check claims)
+          <input name="secret" maxlength="120" placeholder="e.g. sticker inside the cover">
+        </label>
+        <label>Your name <input name="reporter" required maxlength="50"></label>
+        <label>Phone or email <input name="contact" required maxlength="60"></label>
+        <label>Photo <input id="photo" type="file" accept="image/*"></label>
+        <img id="preview" alt="Selected photo preview" hidden>
+        <button class="primary">Submit report</button>
+      </form>
+    </section>
+
+    <section id="claims" class="view">
+      <h2>Claim desk</h2>
+      <p class="note">Local demo claim desk — not access-controlled. Compare the claimant's proof with the hidden detail before approving.</p>
+      <div id="claimList"></div>
+    </section>
+  </main>
+
+  <dialog id="claimDialog">
+    <form id="claimForm" class="panel">
+      <h2 id="claimTitle"></h2>
+      <label>Your name <input name="name" required maxlength="50"></label>
+      <label>Phone or email <input name="contact" required maxlength="60"></label>
+      <label>Proof it is yours <textarea name="proof" rows="3" required maxlength="300" placeholder="Describe a mark, content or detail only the owner knows"></textarea></label>
+      <div class="row">
+        <button type="button" id="cancelClaim">Cancel</button>
+        <button class="primary">Send claim</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
